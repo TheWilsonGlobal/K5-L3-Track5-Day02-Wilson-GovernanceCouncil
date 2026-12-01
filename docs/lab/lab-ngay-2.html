@@ -288,7 +288,7 @@ table.raci{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
     <label>Ngày họp<input type="text" data-k="ngay" placeholder="YYYY-MM-DD"></label>
     <button class="btn sm noprint" id="clearAll" type="button">Xóa toàn bộ nháp</button>
   </div>
-  <div class="sched" aria-label="Năm chặng" style="margin-top:22px">
+  <div class="sched" aria-label="Sáu chặng" style="margin-top:22px">
     <div style="flex:10;background:#EFEBE2"><b>0–10′</b>Dặn trước</div>
      <div style="flex:5;background:#EFEBE2"><b>10–15′</b>Thẻ vai</div>
     <div style="flex:20;background:var(--tealsoft)"><b>15–35′</b>Phiên họp</div>
@@ -347,7 +347,7 @@ table.raci{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
 
 <!-- 7 -->
 <section class="s" id="s7">
-  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào repo</h2><p class="sub">Ba file, một pull request tên <i>Ngày 2 · Nhóm &lt;số&gt;</i>. Kiểm tra tự động sẽ chạy lại các quy tắc trên trang này.</p><span class="tag">Trước 23:59 cùng ngày</span></div></div>
+  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào repo</h2><p class="sub">Ba file, một pull request tên <i>Ngày 2 · Nhóm &lt;số&gt;</i>. Điền thêm <a href="../../capstone/van-hanh/muc-truong-thanh.md">bảng mức trưởng thành</a> trong repo nhóm rồi chạy lệnh tự kiểm trong <a href="../../SUBMISSION.md">hướng dẫn nộp bài</a>.</p><span class="tag">Trước 23:59 cùng ngày</span></div></div>
   <div class="sbody" id="exports"></div>
 </section>
 </main>
@@ -433,8 +433,9 @@ function form(p){
    <div class="field"><span>Hỏi ý kiến trước (C)</span><div class="pills">${pills('C')}</div></div>
    <div class="field"><span>Báo sau (I)</span><div class="pills">${pills('I')}</div></div>
    <label class="field"><span>Điều kiện, hoặc điều kiện để mở lại hồ sơ · mỗi dòng một điều kiện</span><textarea data-k="${p}.dk" placeholder="Mỗi điều kiện phải kiểm tra được: ai làm gì, đo bằng gì, khi nào"></textarea></label>
+   <label class="field"><span>Vì sao quyết định ở tầng này? Nêu tín hiệu leo thang có hoặc không có</span><textarea data-k="${p}.lydo"></textarea></label>
    <label class="field"><span>Căn cứ pháp lý</span><textarea data-k="${p}.pl"></textarea></label>
-   <div class="grid2"><label class="field"><span>Bối cảnh: vì sao cần quyết, đã cân nhắc gì</span><textarea data-k="${p}.bc"></textarea></label><div class="field" style="gap:14px"><label class="field"><span>Bằng chứng</span><input type="text" data-k="${p}.bangchung"></label><label class="field"><span>Xem lại khi nào</span><input type="text" data-k="${p}.xl" placeholder="YYYY-MM-DD, hoặc một mốc cụ thể"></label></div></div>
+   <div class="grid2"><label class="field"><span>Bối cảnh: vì sao cần quyết, đã cân nhắc gì</span><textarea data-k="${p}.bc"></textarea></label><div class="field" style="gap:14px"><label class="field"><span>Bằng chứng</span><input type="text" data-k="${p}.bangchung"></label><label class="field"><span>Ngày xem lại</span><input type="text" data-k="${p}.xl" placeholder="YYYY-MM-DD hoặc D/M/YYYY"></label></div></div>
    <div class="checks" id="ck-${p}"></div>
   </div>`;
 }
@@ -471,8 +472,18 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.data
 
 /* ---------------- kiểm tra ---------------- */
 const ck=(lv,msg)=>({lv,msg});
-function lines(t){return String(t||'').split('\n').map(s=>s.replace(/^[-*\d.)\s]+/,'').trim()).filter(Boolean);}
+function lines(t){return String(t||'').split('\n').map(s=>s.trim().replace(/^(?:[-*]|\d+[.)])\s+/,'')).filter(Boolean);}
 function slug(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'quyet-dinh';}
+function isReviewDate(value){
+  const text=String(value).trim();
+  const iso=text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const local=text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!iso&&!local)return false;
+  const [year,month,day]=(iso?iso.slice(1):[local[3],local[2],local[1]]).map(Number);
+  const date=new Date(0);
+  date.setUTCFullYear(year,month-1,day);
+  return year>0&&date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+}
 function chkDecision(p){
   const out=[];const A=g(p+'.A'),tang=g(p+'.tang'),kq=g(p+'.kq');
   if(!tang)out.push(ck('loi','Chưa chọn tầng quyết định.'));
@@ -481,7 +492,7 @@ function chkDecision(p){
   else if(A==='de')out.push(ck('loi','Data Engineering là custodian: làm theo quyết định về việc dùng dữ liệu, không ký quyết định đó.'));
   else if(A==='dpo')out.push(ck('canh','DPO tư vấn và giám sát. Kiểm tra lại: ở quyết định này DPO thường là C.'));
   if(A&&tang&&A!=='hd'&&A!=='de'&&!TANG_A[tang].includes(A))out.push(ck('loi',`Tầng “${TANG.find(t=>t[0]===tang)[1]}” nhưng người ký là ${PNAME[A]}. Ở tầng này người ký là ${TANG_AI[tang]}.`));
-  if(A&&(S[p+'.C.'+A]||S[p+'.I.'+A]))out.push(ck('canh','Người ký (A) cũng nằm trong danh sách C hoặc I. Một người chỉ giữ một vai trên một dòng.'));
+  if(A&&(S[p+'.C.'+A]||S[p+'.I.'+A]))out.push(ck('loi','Người ký (A) cũng nằm trong danh sách C hoặc I. Một người chỉ giữ một vai trên một dòng.'));
   if(!kq)out.push(ck('loi','Chưa chọn kết quả.'));
   if(!String(g(p+'.cau')).trim())out.push(ck('loi','Chưa có câu quyết định.'));
   const dk=lines(g(p+'.dk'));
@@ -489,8 +500,8 @@ function chkDecision(p){
     if(dk.length<2)out.push(ck('loi','Chấp thuận có điều kiện cần ít nhất 2 điều kiện.'));
     dk.forEach(d=>{const low=d.toLowerCase();if(d.split(/\s+/).length<5||MO_HO.some(m=>low.includes(m)))out.push(ck('canh',`Điều kiện “${d}” chưa kiểm tra được. Nói rõ ai làm gì, đo bằng gì, khi nào.`));});
   }
-  if((kq==='Trả lại hồ sơ'||kq==='Từ chối')&&!dk.length)out.push(ck('canh','Ghi điều kiện để mở lại hồ sơ, để bên đề xuất biết phải làm gì.'));
-  if(kq.startsWith('Chấp thuận')&&!String(g(p+'.xl')).trim())out.push(ck('canh','Thêm ngày hoặc mốc xem lại quyết định.'));
+  if((kq==='Trả lại hồ sơ'||kq==='Từ chối')&&!dk.length)out.push(ck('loi','Ghi điều kiện để mở lại hồ sơ, để bên đề xuất biết phải làm gì.'));
+  if(!isReviewDate(g(p+'.xl')))out.push(ck('loi','Ghi ngày xem lại hợp lệ theo YYYY-MM-DD hoặc D/M/YYYY.'));
   if(!String(g(p+'.pl')).trim())out.push(ck('loi','Đề xuất này dùng dữ liệu cá nhân của hành khách: ghi căn cứ pháp lý.'));
   if(!PEOPLE.some(([id])=>S[p+'.C.'+id]))out.push(ck('canh','Chưa hỏi ý kiến ai trước khi chốt?'));
   if(!String(g(p+'.bangchung')).trim())out.push(ck('loi','Chưa có bằng chứng.'));
@@ -508,7 +519,7 @@ function rowInfo(i){
 function chkRaci(){
   const out=[];const n=RROWS.length+(+S.extra||0);
   for(let i=0;i<n;i++){const r=rowInfo(i);const st=$('#st'+i);
-    if(!r.any){st.innerHTML='<span class="badge mt">chưa điền</span>';continue;}
+    if(!r.any&&!r.name.trim()){st.innerHTML='<span class="badge mt">chưa điền</span>';continue;}
     if(r.nA===1&&!r.aDE)st.innerHTML='<span class="badge ok">đúng một A</span>';
     else st.innerHTML=`<span class="badge no">${r.nA===0?'chưa có A':r.nA>1?r.nA+' chữ A':'DE là A'}</span>`;
     if(r.nA!==1)out.push(ck('loi',`“${r.name||'Dòng '+(i+1)}” có ${r.nA} chữ A. Một quyết định cần đúng một A.`));
@@ -523,33 +534,35 @@ function render(id,list){$(id).innerHTML=list.map(c=>`<div class="ck ${c.lv}"><b
 /* ---------------- Markdown ---------------- */
 function who(p,grp){return PEOPLE.filter(([id])=>S[p+'.'+grp+'.'+id]).map(([,n])=>n).join('; ');}
 function mdDecision(p){
-  const o=PARTS[p];const tang=g(p+'.tang');const dk=lines(g(p+'.dk'));
+  const o=PARTS[p];
+  const tang=TANG.find(([id])=>id===g(p+'.tang'));
+  const dk=lines(g(p+'.dk'));
   return `# ${o.code} · ${g(p+'.tieude')}
 
-**Quyết định:** ${[g(p+'.kq'),g(p+'.cau')].filter(Boolean).join('. ')}
+- Hồ sơ: MKT-07 · ${o.short}
+- Ngày họp: ${g('ngay')}
+- Tầng: ${tang?tang[1]:''}
+- Kết quả: ${g(p+'.kq')}
+- Quyết định: ${g(p+'.cau')}
+- A (người ký, một chức danh): ${PNAME[g(p+'.A')]||''}
+- C: ${who(p,'C')}
+- I: ${who(p,'I')}
+- Căn cứ pháp lý: ${g(p+'.pl')}
+- Ngày xem lại: ${g(p+'.xl')}
 
-**Tầng quyết định:** ${tang?TANG.find(t=>t[0]===tang)[1]:''}
+## Vì sao ở tầng này
 
-**Người quyết (A):** ${PNAME[g(p+'.A')]||''}
+${g(p+'.lydo')}
 
-**Hỏi ý kiến trước (C):** ${who(p,'C')}
+## Điều kiện
 
-**Báo sau (I):** ${who(p,'I')}
+${dk.map((d,i)=>`${i+1}. ${d}`).join('\n')}
 
-**Ngày:** ${g('ngay')}
+## Bối cảnh
 
-**Bối cảnh:** ${g(p+'.bc')} (Hồ sơ MKT-07, ${o.short}.)
-
-**Điều kiện:**
-${dk.length?dk.map(d=>'- '+d).join('\n'):'- không'}
-
-**Căn cứ pháp lý:** ${g(p+'.pl')}
+${g(p+'.bc')}
 
 **Bằng chứng:** ${g(p+'.bangchung')}
-
-**Xem lại khi nào:** ${g(p+'.xl')}
-
-**Thay thế quyết định:** không
 `;}
 function mdLab(){
   const n=RROWS.length+(+S.extra||0);
@@ -578,7 +591,7 @@ ${AGENDA.map((a,i)=>`- **${a[1]}** (${a[2].toLowerCase()}): ${g('note.'+i)}`).jo
 | Quyết định | ${RCOLS.map(c=>c[1]).join(' | ')} |
 | --- | ${RCOLS.map(()=>'---').join(' | ')} |
 `;
-  for(let i=0;i<n;i++){const r=rowInfo(i);if(!r.any&&!String(r.name).trim())continue;t+=`| ${r.name} | ${RCOLS.map(c=>g(`raci.${i}.${c[0]}`)).join(' | ')} |\n`;}
+  for(let i=0;i<n;i++){const r=rowInfo(i);if(i>=RROWS.length&&!r.any&&!String(r.name).trim())continue;t+=`| ${r.name} | ${RCOLS.map(c=>g(`raci.${i}.${c[0]}`)).join(' | ')} |\n`;}
   t+=`
 TGĐ tổng giám đốc · CT HĐ chủ tịch hội đồng dữ liệu · TK VH, TK TC trưởng khối Vận hành, Tài chính · MKT trưởng Marketing · Steward steward của mảng · DE trưởng Data Engineering.
 

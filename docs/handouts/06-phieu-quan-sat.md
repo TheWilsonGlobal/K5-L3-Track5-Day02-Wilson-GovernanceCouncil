@@ -35,7 +35,7 @@ Quan sát viên **không phát biểu** trong phiên. Bạn ghi lại diễn bi�
 
 ## Sau khi nhóm viết xong biên bản và RACI · Phiếu chấm nháp (10 điểm)
 
-Mỗi tiêu chí: **2** khi đạt, **1** khi đạt một phần, **0** khi thiếu. Đây là điểm nháp để nhóm tự soát; điểm chính thức chấm theo [Rubric](../../Rubric.md) trên 100.
+Mỗi tiêu chí: **2** khi đạt, **1** khi đạt một phần, **0** khi thiếu. Đây là điểm nháp để nhóm tự soát; điểm chính thức chấm theo [Rubric](../../RUBRIC.md) trên 100.
 
 | Tiêu chí | Đạt 2 điểm khi | Điểm |
 |---|---|---|

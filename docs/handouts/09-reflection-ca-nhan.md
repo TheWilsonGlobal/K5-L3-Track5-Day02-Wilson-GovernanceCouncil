@@ -1,6 +1,6 @@
 # Handout 09 · Reflection cá nhân
 
-**Làm một mình · 30 phút cuối buổi (3:30–4:00) · tối đa 300 chữ · nộp trên LMS, mục "Reflection Ngày 2", trước khi rời lớp.** Chấm 100 điểm theo [`Rubric.md`](../../Rubric.md#reflection-cá-nhân-100-điểm).
+**Làm một mình · 30 phút cuối buổi (3:30–4:00) · tối đa 300 chữ · nộp trên LMS, mục "Reflection Ngày 2", trước khi rời lớp.** Chấm 100 điểm theo [`RUBRIC.md`](../../RUBRIC.md#reflection-cá-nhân-100-điểm).
 
 Khung viết theo ba câu hỏi *What? So what? Now what?* (Borton 1970; Rolfe, Freshwater & Jasper 2001): kể lại điều đã xảy ra, rút ra nó có nghĩa gì, rồi nói bạn sẽ làm gì.
 

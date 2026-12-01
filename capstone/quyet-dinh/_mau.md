@@ -7,7 +7,7 @@
 > - **Kết quả**: chọn đúng một trong Chấp thuận / Chấp thuận có điều kiện / Trả lại hồ sơ / Từ chối.
 > - **A**: đúng **một chức danh**, không ghi tập thể, không ghi tên phòng.
 > - **C, I**: nhiều chức danh, cách nhau bằng dấu phẩy. Người ký không nằm ở C hay I.
-> - **Ngày xem lại**: một ngày cụ thể, dạng `15/1/2027`.
+> - **Ngày xem lại**: một ngày cụ thể, dạng `2027-01-15` hoặc `15/1/2027`.
 
 - Hồ sơ: MKT-07 · Phần …
 - Ngày họp: …

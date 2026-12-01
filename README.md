@@ -17,7 +17,9 @@
 
 Ngày 1 hỏi *ai* quyết định. Ngày 2 hỏi quyết định đó **ra ở tầng nào**, **ai ký**, và **khi nào phải leo thang**. Buổi sáng 4 giờ: 2 giờ học qua ba ca thật (Uber, Equifax, Facebook), 2 giờ lab nhóm họp một **phiên hội đồng dữ liệu** cho đề xuất MKT-07 của CaseCo, rồi mỗi người viết reflection.
 
-**Dành cho ai:** học viên không cần nền kỹ thuật. Phiên họp làm bằng lời và trên [trang lab](docs/lab/lab-ngay-2.html); repo chỉ dùng để nộp bài.
+**Hình thức:** lab hội đồng làm theo nhóm. Reflection và phiếu ra lớp làm cá nhân.
+
+**Dành cho ai:** học viên không cần nền kỹ thuật. Phiên họp làm bằng lời và trên trang lab. Tải hoặc clone repo, rồi mở `docs/lab/lab-ngay-2.html` bằng trình duyệt trên máy. [Xem các bước và điểm tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
 - đặt một quyết định dữ liệu vào đúng một trong bốn tầng, dựa trên bốn tín hiệu leo thang;
@@ -45,7 +47,7 @@ flowchart LR
 | 0:40–1:10 | Ca Equifax · Tầng quy tắc, mức trưởng thành | [handout 04 mục 4–5](docs/handouts/04-tang-quyet-dinh-va-leo-thang.md), [hồ sơ ca](docs/ho-so-ca/ca-2-equifax.md) |
 | 1:10–1:20 | Nghỉ | |
 | 1:20–1:50 | Ca Facebook · Mô hình vận hành, đưa dữ liệu ra ngoài | [handout 04 mục 6](docs/handouts/04-tang-quyet-dinh-va-leo-thang.md), [hồ sơ ca](docs/ho-so-ca/ca-3-facebook-cambridge-analytica.md), [handout 03](docs/handouts/03-cau-hoi-xuyen-ba-ca.md) |
-| 1:50–2:00 | Chốt lý thuyết, phiếu ra lớp | [`Rubric.md`](Rubric.md#phiếu-ra-lớp-cá-nhân--5-phút--trên-lms) |
+| 1:50–2:00 | Chốt lý thuyết, phiếu ra lớp | [`RUBRIC.md`](RUBRIC.md#phiếu-ra-lớp-cá-nhân--5-phút--trên-lms) |
 | 2:00–2:15 | Lab · Dặn trước, nhận thẻ vai | [trang lab](docs/lab/lab-ngay-2.html), [handout 01](docs/handouts/01-ho-so-caseco.md) |
 | 2:15–2:35 | Lab · Phiên hội đồng | [handout 06](docs/handouts/06-phieu-quan-sat.md) (quan sát viên) |
 | 2:35–2:50 | Lab · Viết hai biên bản | [handout 05](docs/handouts/05-bien-ban-mau.md), [mẫu](capstone/quyet-dinh/_mau.md), [trích luật](docs/handouts/08-trich-luat-91-2025.md) |
@@ -56,6 +58,8 @@ flowchart LR
 | 3:30–4:00 | Reflection cá nhân, nộp LMS | [handout 09](docs/handouts/09-reflection-ca-nhan.md) |
 
 ## Luật chơi
+
+Xem thêm [quy định khi làm bài và mở PR](RULES.md).
 
 > [!IMPORTANT]
 > - **Không đưa dữ liệu cá nhân thật** hay thông tin mật nơi làm việc vào bài, trang lab hay prompt cho agent.
@@ -71,36 +75,24 @@ flowchart LR
 - **Reflection cá nhân, 100 điểm:** diễn biến 20 · so với lời giải 25 · một quyết định thật 25 · bằng chứng sau 6 tháng 20 · bỏ phiếu lại 10.
 - **Phiếu ra lớp:** 2 câu, mỗi câu 0/1/2.
 
-Chi tiết: **[`Rubric.md`](Rubric.md)**. Phiếu chấm trên 10 ở trang lab chỉ là bản nháp để nhóm tự soát.
+Chi tiết: **[`RUBRIC.md`](RUBRIC.md)**. Phiếu chấm trên 10 ở trang lab chỉ là bản nháp để nhóm tự soát.
 
 ## Nộp bài
 
-**Cá nhân, trước khi rời lớp:** reflection trên LMS, mục "Reflection Ngày 2".
-
-**Nhóm, trước 23:59 cùng ngày:** fork hoặc clone repo, chép kết quả từ trang lab, mở **một pull request** tên `Ngày 2 · Nhóm <số>`:
-
-```text
-capstone/quyet-dinh/0002-<ten-ngan>.md    biên bản Phần A (chép từ mẫu _mau.md)
-capstone/quyet-dinh/0003-<ten-ngan>.md    biên bản Phần B
-ngay-02/lab-hoi-dong.md                   phân vai + RACI 5 quyết định
-capstone/van-hanh/muc-truong-thanh.md     tự chấm 6 chiều, có bằng chứng
-```
-
-Kiểm tra trước khi mở pull request (chỉ cần Python, không cài thêm gì):
-
-```bash
-python -c "import labkit as L; L.check_submission('.')"
-```
-
-In `Sẵn sàng nộp` là đủ hình thức. Đúng tầng, đúng người do giảng viên chấm.
+- **Nhóm:** trước **23:59 cùng ngày (giờ Việt Nam)**, trưởng nhóm mở một PR tên `Ngày 2 · Nhóm <số>`. Đặt tên fork nhóm theo mẫu `K5-L3-Track5-DAY02-TenNhom-GovernanceCouncil`. Xem [cách chuẩn bị bốn tệp và mở PR](SUBMISSION.md).
+- **Cá nhân:** nộp reflection ở mục **Reflection Ngày 2** trên LMS trước khi rời lớp. [Handout 09](docs/handouts/09-reflection-ca-nhan.md) ghi đề và trường hợp được nộp muộn hơn để hỗ trợ tiếp cận.
 
 **Bài về nhà trước Ngày 3:** xem [handout 07](docs/handouts/07-tu-cham-capstone.md#bài-về-nhà-trước-ngày-3).
 
 ## Bản đồ repo
 
 ```text
-README.md            trang này                     Rubric.md          cách chấm điểm
+README.md            trang này                     RUBRIC.md          cách chấm điểm
 AGENTS.md            dành cho agent đang giúp bạn
+TEAM.md              mẫu phân công và tự ghi đóng góp
+SUBMISSION.md        cách nộp và tự kiểm
+CHECKPOINTS.md       đầu ra từng chặng
+RULES.md             quy định khi làm bài và mở PR
 docs/handouts/       9 handout của buổi            docs/ho-so-ca/     3 ca thật có nguồn
 docs/lab/            trang lab (mở bằng trình duyệt, tự lưu nháp)
 ngay-02/             phân vai + RACI của nhóm
@@ -120,7 +112,7 @@ labkit/              check_submission
 | `A phải là đúng một chức danh` | ghi hai người, hoặc dùng dấu phẩy / "và" | chọn một người ký; người còn lại vào C hoặc I |
 | `A là một tập thể ('hội đồng')` | ghi hội đồng làm người ký | ghi chức danh của một người |
 | `RACI '...': có 0 chữ A` | dòng chưa có người ký | mỗi dòng đúng một A |
-| `điểm 2 cần bằng chứng là đường dẫn file` | chấm từ 2 trở lên mà không trỏ tới file | ghi đường dẫn file trong repo, hoặc hạ về 1 |
+| `điểm từ 2 cần đường dẫn tới một file có thật trong repo` | chấm từ 2 trở lên mà không trỏ tới file | ghi đường dẫn file trong repo, hoặc hạ về 1 |
 | Trang lab mất nháp | đổi trình duyệt hoặc máy | nháp lưu trong trình duyệt; chép Markdown ra repo trước khi đổi máy |
 
 </details>
@@ -128,3 +120,7 @@ labkit/              check_submission
 ## Ghi công
 
 Ba ca có thật: Uber "God View" (2014–2018), Equifax (2017), Facebook và Cambridge Analytica (2014–2019); nguồn ghi trong [`docs/ho-so-ca/nguon.md`](docs/ho-so-ca/nguon.md). Trích luật từ Công báo (xem [handout 08](docs/handouts/08-trich-luat-91-2025.md)). Khung reflection theo Borton (1970) và Rolfe, Freshwater & Jasper (2001). VinUniversity · AI20K · Track 5.
+
+## Góp ý bài lab (30 giây)
+
+Chia sẻ phần hướng dẫn còn khó hiểu và đề xuất cải thiện qua [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform?usp=publish-editor) và chọn **L3 · Day02**. Form dùng chung cho nhiều lớp, nên bạn có thể ghi **Track 5 · Governance Council** trong góp ý. Form không yêu cầu email, họ tên hoặc MSSV.

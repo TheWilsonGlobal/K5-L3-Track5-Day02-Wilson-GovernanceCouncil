@@ -32,4 +32,4 @@ Hai biên bản dưới đây ghi **cùng một quyết định**, nhỏ hơn MK
 
 ## Việc của nhóm (2 phút)
 
-So bản yếu với bản tốt, với [trang tự kiểm](../lab/lab-ngay-2.html) và với [Rubric](../../Rubric.md). Gạch dưới từng chỗ bản yếu không đạt và ghi một dòng vì sao. Giảng viên chữa trên lớp.
+So bản yếu với bản tốt, với [trang tự kiểm](../lab/lab-ngay-2.html) và với [Rubric](../../RUBRIC.md). Gạch dưới từng chỗ bản yếu không đạt và ghi một dòng vì sao. Giảng viên chữa trên lớp.

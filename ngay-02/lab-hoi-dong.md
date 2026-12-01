@@ -5,17 +5,17 @@
 
 ## Phân vai
 
-> Ghi chú: Thực hiện theo hình thức nhóm cá nhân (solo) — học viên Phạm Ngọc Sơn (`TheWilsonGlobal`) đóng toàn bộ vai mô phỏng phiên hội đồng và đối chiếu lập luận theo từng thẻ vai trong hồ sơ CaseCo.
+> Ghi chú: Thực hiện theo hình thức nhóm cá nhân (solo) — học viên `TheWilsonGlobal` đóng toàn bộ vai mô phỏng phiên hội đồng và đối chiếu lập luận theo từng thẻ vai trong hồ sơ CaseCo.
 
 | Vai | Người giữ vai (tên GitHub) |
 |---|---|
-| Chủ tịch hội đồng | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| Trưởng Marketing | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| Trưởng khối Vận hành | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| Steward dữ liệu chuyến đi | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| DPO | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| Trưởng Data Engineering | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
-| Quan sát viên | TheWilsonGlobal (Phạm Ngọc Sơn - mô phỏng) |
+| Chủ tịch hội đồng | TheWilsonGlobal |
+| Trưởng Marketing | TheWilsonGlobal |
+| Trưởng khối Vận hành | TheWilsonGlobal |
+| Steward dữ liệu chuyến đi | TheWilsonGlobal |
+| DPO | TheWilsonGlobal |
+| Trưởng Data Engineering | TheWilsonGlobal |
+| Quan sát viên | TheWilsonGlobal |
 
 ## RACI
 

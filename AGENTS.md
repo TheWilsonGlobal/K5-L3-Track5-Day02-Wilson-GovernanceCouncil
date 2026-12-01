@@ -37,5 +37,5 @@ Help the learner understand; do not do the thinking for them.
 * `L.check_submission('.')` checks form only: files exist, no "…" left, one signer per minute (not "hội đồng", not Data
   Engineering), a valid outcome, at least 2 conditions for a conditional approval, a dated review, exactly one A per RACI row,
   and a file path for every maturity score of 2 or more. Whether the tier and signer are right is graded by the instructor.
-* Grading: group lab out of 100 (see `Rubric.md`); individual reflection out of 100, submitted on the LMS before leaving
+* Grading: group lab out of 100 (see `RUBRIC.md`); individual reflection out of 100, submitted on the LMS before leaving
   class; exit ticket 0/1/2 per question.
